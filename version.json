@@ -1,0 +1,42 @@
+{
+  "version": "1.4.1",
+  "generated": "2026-12-30T13:02:46+00:00",
+  "notes": [
+    "Bluetooth MIDI: a BFMiDi com USB Host, o celular ou o computador controlam os loops e os presets sem fio.",
+    "Já vem ligado e com um nome para cada MiniLoop. O nome muda na página, em MIDI."
+  ],
+  "fw": {
+    "s3": {
+      "version": "1.4.1",
+      "file": "bin/firmware.bin",
+      "size": 1302592,
+      "sha256": "4e47e0ec093fb25aabc19cf6ebad98d95955df10dfdbb7918f3eeaf5d133e8ec",
+      "flash": [
+        {
+          "file": "bin/bootloader.bin",
+          "address": 0,
+          "size": 19984,
+          "sha256": "cc521020f118145ddb9841692442976c0feda6c5969147d51fb64dca8e1e497d"
+        },
+        {
+          "file": "bin/partitions.bin",
+          "address": 32768,
+          "size": 3072,
+          "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+        },
+        {
+          "file": "bin/boot_app0.bin",
+          "address": 57344,
+          "size": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+        },
+        {
+          "file": "bin/firmware.bin",
+          "address": 65536,
+          "size": 1302592,
+          "sha256": "4e47e0ec093fb25aabc19cf6ebad98d95955df10dfdbb7918f3eeaf5d133e8ec"
+        }
+      ]
+    }
+  }
+}
