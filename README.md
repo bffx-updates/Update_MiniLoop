@@ -3,7 +3,6 @@
 Página que grava o firmware do MiniLoop (ESP32-S3) pelo cabo USB, no Chrome ou no Edge, e os arquivos da versão publicada.
 
 - **Atualizar:** <https://bffx-updates.github.io/Update_MiniLoop/>
-- **Pelo Wi-Fi, sem computador:** baixe `bin/firmware.bin`, entre no Wi-Fi do MiniLoop, abra `192.168.4.1` e use Sistema.
 
 | Arquivo | O que é |
 |---|---|

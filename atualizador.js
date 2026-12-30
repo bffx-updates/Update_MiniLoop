@@ -13,7 +13,6 @@ const IC = { check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3), arrow: svg('<p
 // gravar, a memória da placa é conferida (conferir()).
 const FILTRO = [{ usbVendorId: 0x303a, usbProductId: 0x1001 }];
 const TABELA = 0x8000, NVS = 0x9000, OTADATA = 0xe000, APP = [0x10000, 0x1f0000];
-const PAGINA = "http://192.168.4.1";
 
 const S = { porta: null, original: null, loader: null, transp: null, placa: null, man: null, imagens: null, ocupado: false, gravando: false, tocou: false };
 
@@ -46,8 +45,8 @@ function tela({ passo, modo, titulo, desc = "", extra = "", legenda = "", arte =
   if (botoes.length) {
     const m = document.createElement("div"); m.className = "actions-main"; a.appendChild(m);
     for (const b of botoes) {
-      const e = document.createElement(b.href ? "a" : "button");
-      if (b.href) { e.href = b.href; e.setAttribute("download", b.nome || ""); } else { e.type = "button"; e.addEventListener("click", b.faz); }
+      const e = document.createElement("button");
+      e.type = "button"; e.addEventListener("click", b.faz);
       e.className = "btn" + (b.fraco ? " is-ghost" : ""); e.textContent = b.t; m.appendChild(e);
     }
   }
@@ -60,7 +59,6 @@ const ARTE = {
   parado: () => cena("idle", "c"),
 };
 const passosHtml = (l) => `<ol class="how is-plain">${l.map(([t, s]) => `<li><div class="how-b"><strong>${t}</strong>${s ? `<span>${s}</span>` : ""}</div></li>`).join("")}</ol>`;
-const baixar = () => ({ t: "Baixar o arquivo", fraco: true, href: S.man ? S.man.fw.s3.file : "bin/firmware.bin", nome: `MiniLoop_${S.man ? S.man.version : ""}.bin` });
 const novidades = () => {
   const r = S.man && S.man.notes; if (!r || !r.length) return "";
   return `<details class="steps" open><summary>O que há na ${esc(S.man.version)}</summary><ul class="tasks">${r.map((n) => `<li class="nota">${esc(n)}</li>`).join("")}</ul></details>`;
@@ -71,8 +69,6 @@ function telaConectar(aviso) {
   if (!navigator.serial) return tela({
     passo: 0, modo: "idle", arte: "ligar", titulo: "Abra no Chrome ou no Edge",
     desc: "Este navegador não acessa a porta USB. Use o Chrome ou o Edge, num computador.",
-    extra: `<div class="todo"><h2>Sem computador?</h2>${passosHtml([["Baixe o arquivo da versão nova"], ["Entre no Wi-Fi do MiniLoop", "De fábrica, BFX_MiniLoop, sem senha."], [`Abra ${PAGINA.slice(7)}`, "Em Sistema, escolha o arquivo e atualize."]])}</div>`,
-    botoes: [baixar()],
   });
   tela({
     passo: 0, modo: "idle", arte: "ligar", titulo: "Conecte o MiniLoop", legenda: "Porta USB-C do MiniLoop",
@@ -81,7 +77,7 @@ function telaConectar(aviso) {
       ["Ligue o cabo na porta USB-C", "Ele precisa passar dados: cabo só de carga não serve."],
       ["Clique em Procurar o MiniLoop", "Na janela do navegador, escolha BFX MiniLoop e clique em Conectar."],
     ]) + `<p class="note">Leva cerca de um minuto. Seus presets e ajustes ficam como estão.</p>`,
-    botoes: [{ t: "Procurar o MiniLoop", faz: procurar }, baixar()],
+    botoes: [{ t: "Procurar o MiniLoop", faz: procurar }],
   });
 }
 
