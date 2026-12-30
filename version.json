@@ -1,16 +1,17 @@
 {
-  "version": "1.5.0",
-  "generated": "2026-12-30T13:26:20+00:00",
+  "version": "1.5.1",
+  "generated": "2026-12-30T18:41:51+00:00",
   "notes": [
-    "Loops diretos: 16 comandos prontos (PC 100 a 115) ligam cada combinação dos 4 loops, sem criar preset no MiniLoop.",
-    "No Modo Amigável da BFMiDi, escolha BFX MiniLoop: as combinações já aparecem na lista com o nome."
+    "Wi-Fi com nome próprio: cada MiniLoop tem a sua rede, como BFX_MiniLoop_3D58, com o mesmo final do Bluetooth.",
+    "Se você nunca trocou o nome da rede, ela muda ao atualizar: conecte o celular de novo, uma vez. Nome que você escolheu continua.",
+    "Desde a 1.5.0, 16 comandos prontos (PC 100 a 115) ligam cada combinação dos 4 loops, sem criar preset no MiniLoop."
   ],
   "fw": {
     "s3": {
-      "version": "1.5.0",
+      "version": "1.5.1",
       "file": "bin/firmware.bin",
-      "size": 1303152,
-      "sha256": "87e48965d81b568e225c75cac8b95d23c537fa4cce3bad584e9c546a9b51f3f5",
+      "size": 1303280,
+      "sha256": "7485167901cbed9f6282a6335e0a29a46fdf8d29690393204b81c031b630e790",
       "flash": [
         {
           "file": "bin/bootloader.bin",
@@ -33,8 +34,8 @@
         {
           "file": "bin/firmware.bin",
           "address": 65536,
-          "size": 1303152,
-          "sha256": "87e48965d81b568e225c75cac8b95d23c537fa4cce3bad584e9c546a9b51f3f5"
+          "size": 1303280,
+          "sha256": "7485167901cbed9f6282a6335e0a29a46fdf8d29690393204b81c031b630e790"
         }
       ]
     }
